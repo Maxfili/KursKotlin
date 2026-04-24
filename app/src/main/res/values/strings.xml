@@ -1,3 +1,13 @@
 <resources>
-    <string name="app_name">KursKotlin</string>
+    <string name="app_name">Weather Search</string>
+    <string name="weather_screen_title">Погода по городу</string>
+    <string name="city_label">Город</string>
+    <string name="search_weather">Найти погоду</string>
+    <string name="search_hint">Введи название города, и приложение загрузит текущую температуру.</string>
+    <string name="temperature_value">%1$.1f °C</string>
+    <string name="error_empty_city">Введите название города</string>
+    <string name="error_city_not_found">Город не найден. Попробуй уточнить название.</string>
+    <string name="error_network">Не удалось подключиться к сети. Проверь интернет.</string>
+    <string name="error_server">Ошибка сервера: %1$d</string>
+    <string name="error_weather_load">Не удалось загрузить погоду</string>
 </resources>

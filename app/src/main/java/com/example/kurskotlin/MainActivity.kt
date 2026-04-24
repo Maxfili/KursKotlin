@@ -4,44 +4,32 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import com.example.kurskotlin.data.WeatherAppContainer
 import com.example.kurskotlin.ui.theme.KursKotlinTheme
+import com.example.kurskotlin.ui.weather.WeatherScreen
+import com.example.kurskotlin.ui.weather.WeatherViewModel
 
 class MainActivity : ComponentActivity() {
+
+    private val weatherViewModel by viewModels<WeatherViewModel> {
+        WeatherViewModel.factory(WeatherAppContainer.weatherRepository)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             KursKotlinTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                val uiState by weatherViewModel.uiState.collectAsState()
+                WeatherScreen(
+                    uiState = uiState,
+                    onQueryChange = weatherViewModel::onQueryChange,
+                    onSearch = weatherViewModel::search
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    KursKotlinTheme {
-        Greeting("Android")
     }
 }
